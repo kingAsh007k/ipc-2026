@@ -19,6 +19,10 @@
 
   <!-- Main CSS -->
   <link rel="stylesheet" href="assets/css/style.css" />
+  <!-- Preload hero image for better performance -->
+  <link rel="preload" as="image" href="assets/images/event-hero.webp" type="image/webp" />
+  <!-- Preload banner image for better performance -->
+  <link rel="preload" as="image" href="assets/images/event-banner.webp" type="image/webp" />
 </head>
 
 <body>
@@ -55,7 +59,9 @@
     <div class="container hero-grid">
       <!-- primary Image above hero text in  mobile, on right side for desktop (using CSS grid order) -->
       <div class="hero-visual1">
-        <img src="assets/images/event-hero.png" alt="Innovation Pitch Competition Illustration" />
+        <img src="assets/images/event-hero.webp" alt="Innovation Pitch Competition" loading="eager" decoding="async"
+          fetchpriority="high" />
+
       </div>
       <!-- Text on left for desktop, below primary image for mobile (using CSS grid order) -->
       <div class="hero-content">
@@ -88,13 +94,13 @@
           <a href="assets/downloads/IPC_PPT_Template.pptx" class="btn-secondary">Download PPT Template</a>
         </div>
       </div>
-
     </div>
   </section>
   <section class="section banner-section reveal">
     <!-- Secondary image below text on mobile, hide on desktop (using CSS media queries) -->
     <div class="hero-visual2">
-      <img src="assets/images/event-banner.png" alt="Innovation Pitch Competition Illustration" />
+      <img src="assets/images/event-banner.webp" alt="Event Banner" loading="lazy" decoding="async" fetchpriority="auto" />
+
     </div>
   </section>
   <!-- Overview Section -->
@@ -150,10 +156,10 @@
       <h2 class="section-title center">In Association With</h2>
 
       <div class="association-logos">
-        <img src="assets/images/iic-logo.jpeg" alt="Institution Innovation Council" />
-        <img src="assets/images/mic-logo.jpeg" alt="Ministry of Education Innovation Cell" />
-        <img src="assets/images/college-logo.png" alt="Amrutvahini College of Engineering" />
-        <img src="assets/images/aicte-logo.jpeg" alt="Amrutvahini College of Engineering" />
+        <img src="assets/images/iic-logo.webp" alt="Institution Innovation Council" loading="lazy" decoding="async" />
+        <img src="assets/images/mic-logo.webp" alt="Ministry of Education Innovation Cell" loading="lazy" decoding="async" />
+        <img src="assets/images/college-logo.webp" alt="Amrutvahini College of Engineering" loading="lazy" decoding="async" />
+        <img src="assets/images/aicte-logo.webp" alt="Amrutvahini College of Engineering" loading="lazy" decoding="async" />
       </div>
     </div>
   </section>
@@ -170,19 +176,19 @@
 
       <div class="dept-grid">
         <div class="dept-card reveal fade">
-          <img src="assets/images/comp-logo.png" alt="Computer Engineering" class="comp">
+          <img src="assets/images/comp-logo.webp" alt="Computer Engineering" class="comp" loading="lazy" decoding="async" />
           <div class="dept-label">Computer Engineering</div>
         </div>
         <div class="dept-card reveal fade">
-          <img src="assets/images/it-logo.png" alt="Information Technology" class="it">
+          <img src="assets/images/it-logo.webp" alt="Information Technology" class="it" loading="lazy" decoding="async" />
           <div class="dept-label">Information Technology</div>
         </div>
         <div class="dept-card reveal fade">
-          <img src="assets/images/aids-logo.png" alt="Artificial Intelligence & Data Science" class="ai">
+          <img src="assets/images/aids-logo.webp" alt="Artificial Intelligence & Data Science" class="ai" loading="lazy" decoding="async" />
           <div class="dept-label">Artificial Intelligence & Data Science</div>
         </div>
         <div class="dept-card reveal fade">
-          <img src="assets/images/ece-logo.png" alt="Electronics & Computer Engineering" class="ec">
+          <img src="assets/images/ece-logo.webp" alt="Electronics & Computer Engineering" class="ec" loading="lazy" decoding="async" />
           <div class="dept-label">Electronics & Computer Engineering</div>
         </div>
       </div>
@@ -328,12 +334,11 @@
         <p>
         <div style="color: aliceblue;">Event Coordinators:</div>
         <div>
-          Prof. S. N. Shingote <br />
-          Prof. R. F. Shaikh<br />
+          Prof. S. N. Shingote - 9096495486 <br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(College IIC coordinator)<br />
         </div>
         <div>
           Mr. Vivek Nehe - 8459824366 <br />
-          Mr. Ashish Nehe - 8806605246
         </div>
         </p>
       </div>
@@ -344,6 +349,9 @@
     </div>
   </footer>
 
+  <div id="scroll-hint" aria-hidden="true">
+    <span class="arrow"></span>
+  </div>
   <!-- AOS JS -->
   <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
   <script>
@@ -354,6 +362,7 @@
     });
   </script>
   <script src="assets/js/main.js"></script>
+  <!-- Scroll Hint -->
 </body>
 
 </html>

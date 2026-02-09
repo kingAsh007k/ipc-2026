@@ -870,5 +870,119 @@ document.querySelectorAll("a[href^='#']").forEach((link) => {
     });
   });
 })();
+// Smart Scroll Hint – Mobile Only, One-Time, Non-Intrusive
+(() => {
+  const hint = document.getElementById("scroll-hint");
+  if (!hint) return;
+
+  let removed = false;
+
+  function destroyHint() {
+    if (removed) return;
+    removed = true;
+
+    hint.classList.add("hide");
+
+    setTimeout(() => {
+      if (hint && hint.parentNode) {
+        hint.parentNode.removeChild(hint);
+      }
+    }, 400);
+  }
+
+  // 🔴 ABSOLUTE KILL SWITCH
+  const killEvents = [
+    "touchstart",
+    "touchmove",
+    "mousedown",
+    "wheel",
+    "keydown",
+    "pointerdown"
+  ];
+
+  killEvents.forEach(event => {
+    window.addEventListener(event, destroyHint, {
+      once: true,
+      capture: true,
+      passive: true
+    });
+  });
+
+  // Click arrow → scroll + kill
+  hint.addEventListener("click", () => {
+    window.scrollBy({ top: window.innerHeight * 0.25, behavior: "smooth" });
+    destroyHint();
+  });
+
+  // ⛔ SAFETY: if user waits 5s, kill anyway
+  setTimeout(destroyHint, 5000);
+})();
+/* =========================================
+   FORCE PPT download toast to behave on mobile
+========================================= */
+
+(function () {
+  const normalizeToast = () => {
+    document.querySelectorAll("div, span").forEach(el => {
+      if (
+        el.innerText &&
+        el.innerText.toLowerCase().includes("downloading") &&
+        el.innerText.toLowerCase().includes("ppt")
+      ) {
+        el.style.position = "fixed";
+        el.style.left = "50%";
+        el.style.bottom = "16px";
+        el.style.transform = "translateX(-50%)";
+        el.style.maxWidth = "calc(100vw - 24px)";
+        el.style.width = "auto";
+        el.style.whiteSpace = "normal";
+        el.style.textAlign = "center";
+        el.style.zIndex = "99999";
+      }
+    });
+  };
+
+  // Run immediately
+  normalizeToast();
+
+  // Run again if DOM changes (mobile browsers / delayed JS)
+  const observer = new MutationObserver(normalizeToast);
+  observer.observe(document.body, { childList: true, subtree: true });
+})();
+(function fixScheduleTimelineMobile() {
+  const grid = document.querySelector(".schedule-grid");
+  if (!grid) return;
+
+  function applyFix() {
+    // try both possibilities safely
+    const line =
+      grid.querySelector(".schedule-line") ||
+      grid.querySelector(":scope::before"); // harmless if not exists
+
+    // If line is pseudo-element, we apply CSS variable instead
+    const scrollWidth = grid.scrollWidth;
+
+    grid.style.setProperty("--schedule-line-width", scrollWidth + "px");
+  }
+
+  // run after layout settles
+  window.addEventListener("load", applyFix);
+  window.addEventListener("resize", applyFix);
+})();
+/* ================================
+   Image load → fade in (premium)
+================================ */
+document.querySelectorAll(".img-premium").forEach(img => {
+  if (img.complete) {
+    img.classList.add("is-loaded");
+  } else {
+    img.addEventListener("load", () => {
+      img.classList.add("is-loaded");
+    });
+  }
+});
+
+
+
 
 
