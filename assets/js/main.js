@@ -914,8 +914,8 @@ document.querySelectorAll("a[href^='#']").forEach((link) => {
     destroyHint();
   });
 
-  // ⛔ SAFETY: if user waits 5s, kill anyway
-  setTimeout(destroyHint, 5000);
+  // ⛔ SAFETY: if user waits 8s, kill anyway
+  setTimeout(destroyHint, 8000);
 })();
 /* =========================================
    FORCE PPT download toast to behave on mobile
@@ -981,6 +981,53 @@ document.querySelectorAll(".img-premium").forEach(img => {
     });
   }
 });
+/* =====================================================
+   BANNER MODAL — HASH BASED (100% BACK SAFE)
+===================================================== */
+(function () {
+  const banner = document.querySelector(".hero-visual2");
+  const bannerImg = banner?.querySelector("img");
+
+  if (!banner || !bannerImg) return;
+
+  const modal = document.createElement("div");
+  modal.className = "banner-modal";
+  modal.innerHTML = `<img src="${bannerImg.src}" alt="Event Banner" />`;
+  document.body.appendChild(modal);
+
+  function openModal() {
+    modal.classList.add("is-open");
+    document.body.style.overflow = "hidden";
+
+    if (location.hash !== "#banner") {
+      location.hash = "banner";
+    }
+  }
+
+  function closeModal() {
+    modal.classList.remove("is-open");
+    document.body.style.overflow = "";
+  }
+
+  banner.addEventListener("click", openModal);
+
+  modal.addEventListener("click", () => {
+    history.back(); // let hash change handle closing
+  });
+
+  // 🔑 THE IMPORTANT PART
+  window.addEventListener("hashchange", () => {
+    if (location.hash !== "#banner") {
+      closeModal();
+    }
+  });
+
+  // Handle refresh with hash present
+  if (location.hash === "#banner") {
+    openModal();
+  }
+})();
+
 
 
 
