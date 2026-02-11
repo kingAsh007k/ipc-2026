@@ -1,1035 +1,613 @@
-/* =====================================================
-   MOBILE NAV — UX CORRECT, FINAL (NO BANNER TOUCH)
-===================================================== */
-(function () {
-  const toggle = document.querySelector(".nav-toggle");
-  const drawer = document.querySelector(".navbar-links");
-
-  if (!toggle || !drawer) return;
-
-  let isOpen = false;
-
-  const openMenu = () => {
-    drawer.classList.add("open");
-    document.body.style.overflow = "hidden";
-    isOpen = true;
+(!(function () {
+  const e = document.querySelector(".nav-toggle"),
+    t = document.querySelector(".navbar-links");
+  if (!e || !t) return;
+  let o = !1;
+  const n = () => {
+    (t.classList.remove("open"), (document.body.style.overflow = ""), (o = !1));
   };
-
-  const closeMenu = () => {
-    drawer.classList.remove("open");
-    document.body.style.overflow = "";
-    isOpen = false;
-  };
-
-  // Hamburger toggles (OPEN / CLOSE)
-  toggle.addEventListener("click", (e) => {
-    e.stopPropagation();
-    isOpen ? closeMenu() : openMenu();
-  });
-
-  // Click inside drawer → do nothing
-  drawer.addEventListener("click", (e) => {
-    e.stopPropagation();
-  });
-
-  // Click outside drawer → close
-  document.addEventListener("click", () => {
-    if (isOpen) closeMenu();
-  });
-
-  // Clicking any link closes menu
-  drawer.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", closeMenu);
-  });
-})();
-
-/* =====================================================
-   BANNER MODAL — UNCHANGED (AS YOU REQUESTED)
-===================================================== */
-(function () {
-  const banner = document.querySelector(".hero-visual2");
-  const bannerImg = banner?.querySelector("img");
-
-  if (bannerImg) {
-    const modal = document.createElement("div");
-    modal.className = "banner-modal";
-    modal.innerHTML = `<img src="${bannerImg.src}" alt="Event Banner" />`;
-    document.body.appendChild(modal);
-
-    banner.addEventListener("click", () => {
-      modal.classList.add("open");
-      document.body.style.overflow = "hidden";
-    });
-
-    modal.addEventListener("click", () => {
-      modal.classList.remove("open");
-      document.body.style.overflow = "";
-    });
-  }
-})();
-/* =====================================================
-   IPC LOGO — PREMIUM INTRO ANIMATION
-===================================================== */
-(function () {
-  const logo = document.querySelector(".ipc-logo");
-  if (!logo) return;
-
-  const ipc = logo.querySelector(".ipc-text");
-  const sep = logo.querySelector(".ipc-sep");
-  const year = logo.querySelector(".ipc-year");
-
-  // Initial states
-  ipc.style.opacity = 0;
-  ipc.style.letterSpacing = "0.32em";
-  ipc.style.transform = "translateY(4px)";
-
-  sep.style.opacity = 0;
-  sep.style.transform = "scale(0.8)";
-
-  year.style.opacity = 0;
-  year.style.transform = "translateY(4px)";
-
-  // Animate sequence
-  requestAnimationFrame(() => {
-    setTimeout(() => {
-      ipc.style.transition =
-        "opacity 0.6s ease, transform 0.6s cubic-bezier(0.4,0,0.2,1), letter-spacing 0.8s cubic-bezier(0.4,0,0.2,1)";
-      ipc.style.opacity = 1;
-      ipc.style.transform = "translateY(0)";
-      ipc.style.letterSpacing = "0.18em";
-    }, 100);
-
-    setTimeout(() => {
-      sep.style.transition = "opacity 0.4s ease, transform 0.4s ease";
-      sep.style.opacity = 0.55;
-      sep.style.transform = "scale(1)";
-    }, 350);
-
-    setTimeout(() => {
-      year.style.transition = "opacity 0.5s ease, transform 0.5s ease";
-      year.style.opacity = 0.85;
-      year.style.transform = "translateY(0)";
-    }, 520);
-  });
-})();
-/* =====================================================
-   NAVBAR LINKS — PREMIUM ENTRANCE ANIMATION
-===================================================== */
-(function () {
-  const navLinks = document.querySelectorAll(".navbar-links a");
-  if (!navLinks.length) return;
-
-  navLinks.forEach((link, index) => {
-    // initial state
-    link.style.opacity = "0";
-    link.style.transform = "translateY(-4px)";
-  });
-
-  // sync with logo animation timing
-  setTimeout(() => {
-    navLinks.forEach((link, index) => {
-      link.style.transition =
-        "opacity 0.45s ease, transform 0.45s cubic-bezier(0.4,0,0.2,1)";
-      link.style.opacity = "1";
-      link.style.transform = "translateY(0)";
-    });
-  }, 420); // logo animation ends ~400ms
-})();
-/* =====================================================
-   HERO TITLE — PREMIUM ENTRANCE ANIMATION
-===================================================== */
-(function () {
-  const lines = document.querySelectorAll(".hero-title .hero-line");
-  if (!lines.length) return;
-
-  // Initial state
-  lines.forEach(line => {
-    line.style.opacity = "0";
-    line.style.transform = "translateY(14px)";
-    line.style.letterSpacing = "-0.01em";
-  });
-
-  // Sync timing with logo & nav
-  const START_DELAY = 620;
-
-  setTimeout(() => {
-    lines.forEach((line, index) => {
-      setTimeout(() => {
-        line.style.transition =
-          "opacity 0.8s ease, transform 0.8s cubic-bezier(0.4,0,0.2,1), letter-spacing 1s cubic-bezier(0.4,0,0.2,1)";
-        line.style.opacity = "1";
-        line.style.transform = "translateY(0)";
-        line.style.letterSpacing = "-0.03em";
-      }, index * 140);
-    });
-  }, START_DELAY);
-})();
-/* =====================================================
-   HERO CONTENT — PREMIUM SEQUENCED ANIMATION
-===================================================== */
-(function () {
-  const org = document.querySelector(".hero-org");
-  const image = document.querySelector(".hero-visual1");
-  const subtitle = document.querySelector(".hero-subtitle");
-  const meta = document.querySelector(".hero-meta");
-  const actions = document.querySelector(".hero-actions");
-
-  const items = [org, image, subtitle, meta, actions].filter(Boolean);
-  if (!items.length) return;
-
-  items.forEach(el => {
-    el.style.opacity = "0";
-    el.style.transform = "translateY(12px)";
-  });
-
-  // Start after logo + title animation
-  const BASE_DELAY = 520;
-
-  setTimeout(() => {
-    items.forEach((el, i) => {
-      setTimeout(() => {
-        el.style.transition =
-          "opacity 0.6s ease, transform 0.6s cubic-bezier(0.4,0,0.2,1)";
-        el.style.opacity = "1";
-        el.style.transform = "translateY(0)";
-      }, i * 120);
-    });
-  }, BASE_DELAY);
-})();
-/* =====================================================
-   HERO IMAGE — PREMIUM ENTRANCE ANIMATION
-===================================================== */
-(function () {
-  const imageWrap = document.querySelector(".hero-visual1");
-  if (!imageWrap) return;
-
-  imageWrap.style.opacity = "0";
-  imageWrap.style.transform = "translateY(18px) scale(0.97)";
-
-  // Sync with hero title animation
-  const START_DELAY = 480;
-
-  setTimeout(() => {
-    imageWrap.style.transition =
-      "opacity 0.9s ease, transform 0.9s cubic-bezier(0.4,0,0.2,1)";
-    imageWrap.style.opacity = "1";
-    imageWrap.style.transform = "translateY(0) scale(1)";
-  }, START_DELAY);
-})();
-/* =====================================================
-   CTA TAP FEEDBACK — SUBTLE & PREMIUM
-===================================================== */
-document.querySelectorAll(".btn-primary, .btn-secondary").forEach(btn => {
-  btn.addEventListener("mousedown", () => {
-    btn.style.transform = "translateY(0)";
-  });
-});
-/* =====================================================
-   HERO CTA — PREMIUM ENTRANCE ANIMATION
-===================================================== */
-(function () {
-  const actions = document.querySelector(".hero-actions");
-  if (!actions) return;
-
-  // Initial state
-  actions.style.opacity = "0";
-  actions.style.transform = "translateY(12px)";
-
-  // Sync with hero title animation
-  const START_DELAY = 760;
-
-  setTimeout(() => {
-    actions.style.transition =
-      "opacity 0.6s ease, transform 0.6s cubic-bezier(0.4,0,0.2,1)";
-    actions.style.opacity = "1";
-    actions.style.transform = "translateY(0)";
-  }, START_DELAY);
-})();
-/* =====================================================
-   CTA — SUBTLE MATERIAL PRESS FEEDBACK
-===================================================== */
-document.querySelectorAll(".btn-primary, .btn-secondary").forEach(btn => {
-  btn.addEventListener("pointerdown", () => {
-    btn.style.opacity = "0.9";
-  });
-  btn.addEventListener("pointerup", () => {
-    btn.style.opacity = "1";
-  });
-  btn.addEventListener("pointerleave", () => {
-    btn.style.opacity = "1";
-  });
-});
-/* ==========================================================
-   Association Logo Cards – Subtle Premium Interaction
-   Additive | Desktop-only | Safe
-========================================================== */
-
-(function () {
-  const cards = document.querySelectorAll(".association-logos img");
-
-  if (!cards.length) return;
-
-  // Disable on touch devices (mobile safety)
-  const isTouch =
-    "ontouchstart" in window || navigator.maxTouchPoints > 0;
-
-  if (isTouch) return;
-
-  cards.forEach((card) => {
-    card.addEventListener("mousemove", (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-
-      const centerX = rect.width / 2;
-      const centerY = rect.height / 2;
-
-      const rotateX = ((y - centerY) / centerY) * 4;
-      const rotateY = ((x - centerX) / centerX) * -4;
-
-      card.style.transform =
-        `translateY(-6px) scale(1.02) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-    });
-
-    card.addEventListener("mouseleave", () => {
-      card.style.transform = "translateY(0) scale(1)";
-    });
-  });
-})();
-// ==========================================================
-// Event Schedule – Timeline Polish (Apple / Google style)
-// ==========================================================
-
-document.addEventListener("DOMContentLoaded", () => {
-  const rail = document.querySelector(".schedule-grid");
-  if (!rail) return;
-
-  const cards = rail.querySelectorAll(".schedule-card");
-
-  /* Gentle scroll hint (once) */
-  requestAnimationFrame(() => {
-    rail.scrollTo({
-      left: 120,
-      behavior: "smooth"
-    });
-  });
-
-  /* Active card focus */
-  const observer = new IntersectionObserver(
-    entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.style.boxShadow =
-            "0 26px 60px rgba(15,23,42,0.22)";
-        } else {
-          entry.target.style.boxShadow =
-            "0 12px 30px rgba(15,23,42,0.12)";
-        }
-      });
-    },
-    {
-      root: rail,
-      threshold: 0.6
-    }
-  );
-
-  cards.forEach(card => observer.observe(card));
-});
-// ==========================================================
-// Guidelines Section – Premium Scroll Polish
-// ==========================================================
-
-document.addEventListener("DOMContentLoaded", () => {
-  const rail = document.querySelector(".guidelines-grid");
-  if (!rail) return;
-
-  const cards = rail.querySelectorAll(".guideline-card");
-
-  /* Gentle scroll hint (once) */
-  if (window.innerWidth < 900) {
-    requestAnimationFrame(() => {
-      rail.scrollTo({
-        left: 120,
-        behavior: "smooth"
-      });
-    });
-  }
-
-  /* Active focus effect */
-  const observer = new IntersectionObserver(
-    entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.style.boxShadow =
-            "0 26px 60px rgba(15,23,42,0.2)";
-        } else {
-          entry.target.style.boxShadow =
-            "0 10px 28px rgba(15,23,42,0.12)";
-        }
-      });
-    },
-    {
-      root: rail,
-      threshold: 0.6
-    }
-  );
-
-  cards.forEach(card => observer.observe(card));
-});
-// ==========================================================
-// Registration Section – Subtle Attention Polish
-// ==========================================================
-
-document.addEventListener("DOMContentLoaded", () => {
-  const box = document.querySelector(".registration-box");
-  if (!box) return;
-
-  const observer = new IntersectionObserver(
-    ([entry]) => {
-      if (entry.isIntersecting) {
-        box.style.transform = "translateY(-6px)";
-        box.style.boxShadow =
-          "0 40px 90px rgba(15,23,42,0.16)";
-        observer.disconnect();
-      }
-    },
-    { threshold: 0.5 }
-  );
-
-  observer.observe(box);
-});
-// ==========================================================
-// Footer – Ambient Gradient Drift (Subtle)
-// ==========================================================
-
-document.addEventListener("DOMContentLoaded", () => {
-  const footer = document.querySelector(".site-footer");
-  if (!footer) return;
-
-  let t = 0;
-
-  function drift() {
-    t += 0.002;
-    footer.style.backgroundPosition =
-      `${50 + Math.sin(t) * 2}% ${50 + Math.cos(t) * 2}%`;
-    requestAnimationFrame(drift);
-  }
-
-  drift();
-});
-
-// ==========================================================
-// HERO – CINEMATIC ENTRY (GOOGLE / APPLE LEVEL)
-// ==========================================================
-
-document.addEventListener("DOMContentLoaded", () => {
-  const hero = document.querySelector(".hero-section");
-  if (!hero) return;
-
-  const image = hero.querySelector(".hero-image img");
-  const textBlocks = hero.querySelectorAll(
-    ".hero-org, .hero-title, h1, .hero-subtitle, p, .hero-meta, .hero-actions"
-  );
-
-  // Initial state
-  if (image) {
-    image.style.opacity = "0";
-    image.style.transform = "scale(1.06) translateY(24px)";
-  }
-
-  textBlocks.forEach(el => {
-    el.style.opacity = "0";
-    el.style.transform = "translateY(18px)";
-  });
-
-  // Animate in sequence
-  requestAnimationFrame(() => {
-    if (image) {
-      image.style.transition =
-        "opacity 1s ease, transform 1.3s cubic-bezier(.22,.61,.36,1)";
-      image.style.opacity = "1";
-      image.style.transform = "scale(1) translateY(0)";
-    }
-
-    textBlocks.forEach((el, i) => {
-      el.style.transition =
-        `opacity 0.6s ease ${0.15 + i * 0.08}s, transform 0.6s ease ${0.15 + i * 0.08}s`;
-      el.style.opacity = "1";
-      el.style.transform = "translateY(0)";
-    });
-  });
-});
-// ==========================================================
-// BAP LEVEL SCROLL + HERO ANIMATION ENGINE
-// Apple / Google / Netflix style
-// ==========================================================
-
-document.addEventListener("DOMContentLoaded", () => {
-
-  /* -----------------------------
-     HERO TEXT REVEAL
-  ----------------------------- */
-  const heroLines = document.querySelectorAll(".hero-line");
-  heroLines.forEach((line, i) => {
-    setTimeout(() => {
-      line.classList.add("is-visible");
-    }, 300 + i * 180);
-  });
-
-  /* -----------------------------
-     GLOBAL SCROLL REVEALS
-  ----------------------------- */
-  const reveals = document.querySelectorAll(".reveal");
-
-  const observer = new IntersectionObserver(
-    entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-
-        const el = entry.target;
-
-        /* Stagger children (cards / grids) */
-        const children = el.querySelectorAll(
-          ".overview-card, .dept-card, .guideline-card, .schedule-card, .association-logos img"
-        );
-
-        if (children.length) {
-          children.forEach((child, i) => {
-            child.classList.add("reveal");
-            setTimeout(() => {
-              child.classList.add("is-visible");
-            }, i * 120);
-          });
-        }
-
-        el.classList.add("is-visible");
-        observer.unobserve(el);
-      });
-    },
-    {
-      threshold: 0.22,
-      rootMargin: "0px 0px -10% 0px"
-    }
-  );
-
-  reveals.forEach(el => observer.observe(el));
-
-  /* -----------------------------
-     HERO IMAGE DEPTH ENTRY
-  ----------------------------- */
-  const heroImage = document.querySelector(".hero-visual1 img");
-  if (heroImage) {
-    heroImage.style.opacity = "0";
-    heroImage.style.transform = "scale(1.08) translateY(30px)";
-
-    requestAnimationFrame(() => {
-      heroImage.style.transition =
-        "opacity 1s ease, transform 1.3s cubic-bezier(.22,.61,.36,1)";
-      heroImage.style.opacity = "1";
-      heroImage.style.transform = "scale(1) translateY(0)";
-    });
-  }
-
-});
-// ==========================================================
-// PREMIUM SCROLL REVEAL ENGINE (APPLE / TESLA STYLE)
-// ==========================================================
-
-document.addEventListener("DOMContentLoaded", () => {
-
-  const reveals = document.querySelectorAll(".reveal");
-
-  if (!("IntersectionObserver" in window)) {
-    reveals.forEach(el => el.classList.add("is-visible"));
-    return;
-  }
-
-  const observer = new IntersectionObserver(
-    entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-
-        const el = entry.target;
-
-        // Section-level reveal
-        el.classList.add("is-visible");
-
-        // Stagger children ONLY if grid-like
-        const children = el.querySelectorAll(
-          ".overview-card, .dept-card, .guideline-card, .schedule-card, .association-logos img"
-        );
-
-        if (children.length > 0) {
-          children.forEach((child, index) => {
-            child.classList.add("reveal");
-            setTimeout(() => {
-              child.classList.add("is-visible");
-            }, index * 90);
-          });
-        }
-
-        observer.unobserve(el);
-      });
-    },
-    {
-      threshold: 0.18,
-      rootMargin: "0px 0px -12% 0px"
-    }
-  );
-
-  reveals.forEach(el => observer.observe(el));
-
-});
-// ==========================================================
-// Schedule Timeline – Smart Scroll Handoff (FINAL)
-// ==========================================================
-
-(() => {
-  const scheduleGrid = document.querySelector(".schedule-grid");
-  if (!scheduleGrid) return;
-
-  scheduleGrid.addEventListener(
-    "wheel",
-    (e) => {
-      // Desktop only
-      if (window.innerWidth < 900) return;
-
-      const delta = e.deltaY;
-      const maxScrollLeft =
-        scheduleGrid.scrollWidth - scheduleGrid.clientWidth;
-
-      const isScrollingRight = delta > 0;
-      const isScrollingLeft = delta < 0;
-
-      const atStart = scheduleGrid.scrollLeft <= 0;
-      const atEnd = scheduleGrid.scrollLeft >= maxScrollLeft - 1;
-
-      /* 
-        INTERCEPT ONLY WHEN HORIZONTAL SCROLL IS POSSIBLE
-        Otherwise let vertical scroll happen naturally
-      */
-
-      if (
-        (isScrollingRight && !atEnd) ||
-        (isScrollingLeft && !atStart)
-      ) {
-        e.preventDefault();
-        scheduleGrid.scrollLeft += delta;
-      }
-      // else: DO NOTHING → browser scrolls vertically
-    },
-    { passive: false }
-  );
-})();
-
-// ==========================================================
-// Hero Isolation – Prevent Scroll Jank
-// ==========================================================
-
-document.addEventListener("DOMContentLoaded", () => {
-  const hero = document.querySelector(".hero-section");
-  if (!hero) return;
-
-  hero.classList.remove("reveal");
-  hero.classList.add("is-visible");
-});
-
-// ==========================================================
-// Hero Scroll Guard – Emergency Release
-// ==========================================================
-
-(() => {
-  const hero = document.querySelector(".hero-section");
-  if (!hero) return;
-
-  hero.addEventListener(
-    "wheel",
-    (e) => {
-      // allow normal page scroll always
+  (e.addEventListener("click", (e) => {
+    (e.stopPropagation(),
+      o
+        ? n()
+        : (t.classList.add("open"),
+          (document.body.style.overflow = "hidden"),
+          (o = !0)));
+  }),
+    t.addEventListener("click", (e) => {
       e.stopPropagation();
-    },
-    { passive: true }
-  );
-})();
-// ==========================================================
-// FINAL SCROLL NORMALIZATION FIX (SMOOTH + NO DOUBLE SCROLL)
-// ==========================================================
-
-(function () {
-  let isTicking = false;
-
-  // Normalize wheel → scroll behavior
-  window.addEventListener(
-    "wheel",
-    (e) => {
-      // NEVER block default scroll
-      // Just ensure browser handles it once
-      if (isTicking) return;
-
-      isTicking = true;
-
-      requestAnimationFrame(() => {
-        isTicking = false;
-      });
-    },
-    { passive: true }
-  );
-
-  // Ensure hero never consumes first scroll
-  document.addEventListener(
-    "DOMContentLoaded",
-    () => {
-      const hero = document.querySelector(".hero-section");
-      if (!hero) return;
-
-      hero.addEventListener(
-        "wheel",
-        () => {
-          // Let wheel pass through immediately
-        },
-        { passive: true }
-      );
+    }),
+    document.addEventListener("click", () => {
+      o && n();
+    }),
+    t.querySelectorAll("a").forEach((e) => {
+      e.addEventListener("click", n);
+    }));
+})(),
+  (function () {
+    const e = document.querySelector(".hero-visual2"),
+      t = e?.querySelector("img");
+    if (t) {
+      const o = document.createElement("div");
+      ((o.className = "banner-modal"),
+        (o.innerHTML = `<img src="${t.src}" alt="Event Banner" />`),
+        document.body.appendChild(o),
+        e.addEventListener("click", () => {
+          (o.classList.add("open"), (document.body.style.overflow = "hidden"));
+        }),
+        o.addEventListener("click", () => {
+          (o.classList.remove("open"), (document.body.style.overflow = ""));
+        }));
     }
-  );
-
-  // Slightly smooth native scroll (NOT fast)
-  // This uses browser-native behavior, not JS scrolling
-  document.documentElement.style.scrollBehavior = "smooth";
-})();
-// ==========================================================
-// SMART SECTION SCROLLING (NAV + FOOTER)
-// ==========================================================
-
-(function () {
-  const scrollToElement = (el) => {
-    if (!el) return;
-
-    const yOffset = -80; // navbar offset
-    const y =
-      el.getBoundingClientRect().top + window.pageYOffset + yOffset;
-
-    window.scrollTo({
-      top: y,
-      behavior: "smooth",
+  })(),
+  (function () {
+    const e = document.querySelector(".ipc-logo");
+    if (!e) return;
+    const t = e.querySelector(".ipc-text"),
+      o = e.querySelector(".ipc-sep"),
+      n = e.querySelector(".ipc-year");
+    ((t.style.opacity = 0),
+      (t.style.letterSpacing = "0.32em"),
+      (t.style.transform = "translateY(4px)"),
+      (o.style.opacity = 0),
+      (o.style.transform = "scale(0.8)"),
+      (n.style.opacity = 0),
+      (n.style.transform = "translateY(4px)"),
+      requestAnimationFrame(() => {
+        (setTimeout(() => {
+          ((t.style.transition =
+            "opacity 0.6s ease, transform 0.6s cubic-bezier(0.4,0,0.2,1), letter-spacing 0.8s cubic-bezier(0.4,0,0.2,1)"),
+            (t.style.opacity = 1),
+            (t.style.transform = "translateY(0)"),
+            (t.style.letterSpacing = "0.18em"));
+        }, 100),
+          setTimeout(() => {
+            ((o.style.transition = "opacity 0.4s ease, transform 0.4s ease"),
+              (o.style.opacity = 0.55),
+              (o.style.transform = "scale(1)"));
+          }, 350),
+          setTimeout(() => {
+            ((n.style.transition = "opacity 0.5s ease, transform 0.5s ease"),
+              (n.style.opacity = 0.85),
+              (n.style.transform = "translateY(0)"));
+          }, 520));
+      }));
+  })(),
+  (function () {
+    const e = document.querySelectorAll(".navbar-links a");
+    e.length &&
+      (e.forEach((e, t) => {
+        ((e.style.opacity = "0"), (e.style.transform = "translateY(-4px)"));
+      }),
+      setTimeout(() => {
+        e.forEach((e, t) => {
+          ((e.style.transition =
+            "opacity 0.45s ease, transform 0.45s cubic-bezier(0.4,0,0.2,1)"),
+            (e.style.opacity = "1"),
+            (e.style.transform = "translateY(0)"));
+        });
+      }, 420));
+  })(),
+  (function () {
+    const e = document.querySelectorAll(".hero-title .hero-line");
+    if (!e.length) return;
+    e.forEach((e) => {
+      ((e.style.opacity = "0"),
+        (e.style.transform = "translateY(14px)"),
+        (e.style.letterSpacing = "-0.01em"));
     });
-  };
-
-  const sectionMap = {
-    about: document.querySelector(".event-overview"),
-    schedule: document.querySelector(".schedule-grid")?.closest(".section"),
-    guidelines: document.querySelector(".guidelines-grid")?.closest(".section"),
-    contact: document.querySelector(".site-footer"),
-  };
-
-  document.querySelectorAll("a[href^='#']").forEach((link) => {
-    link.addEventListener("click", (e) => {
-      const key = link.getAttribute("href").replace("#", "");
-      if (!sectionMap[key]) return;
-
-      e.preventDefault();
-      scrollToElement(sectionMap[key]);
-    });
-  });
-})();
-// ==========================================================
-// CLICK FEEDBACK (PREMIUM FEEL)
-// ==========================================================
-
-document.querySelectorAll("a[href^='#']").forEach((link) => {
-  link.addEventListener("click", () => {
-    link.animate(
-      [
-        { transform: "scale(1)", opacity: 1 },
-        { transform: "scale(0.97)", opacity: 0.8 },
-        { transform: "scale(1)", opacity: 1 },
-      ],
-      {
-        duration: 180,
-        easing: "ease-out",
-      }
-    );
-  });
-});
-document.querySelectorAll("a[target='_blank']").forEach((link) => {
-  link.addEventListener("click", () => {
-    document.body.classList.add("external-loading");
     setTimeout(() => {
-      document.body.classList.remove("external-loading");
-    }, 600);
-  });
-});
-// ==========================================================
-// SECTION FOCUS HIGHLIGHT
-// ==========================================================
-
-const highlight = (el) => {
-  el.animate(
+      e.forEach((e, t) => {
+        setTimeout(() => {
+          ((e.style.transition =
+            "opacity 0.8s ease, transform 0.8s cubic-bezier(0.4,0,0.2,1), letter-spacing 1s cubic-bezier(0.4,0,0.2,1)"),
+            (e.style.opacity = "1"),
+            (e.style.transform = "translateY(0)"),
+            (e.style.letterSpacing = "-0.03em"));
+        }, 140 * t);
+      });
+    }, 620);
+  })(),
+  (function () {
+    const e = [
+      document.querySelector(".hero-org"),
+      document.querySelector(".hero-visual1"),
+      document.querySelector(".hero-subtitle"),
+      document.querySelector(".hero-meta"),
+      document.querySelector(".hero-actions"),
+    ].filter(Boolean);
+    if (!e.length) return;
+    e.forEach((e) => {
+      ((e.style.opacity = "0"), (e.style.transform = "translateY(12px)"));
+    });
+    setTimeout(() => {
+      e.forEach((e, t) => {
+        setTimeout(() => {
+          ((e.style.transition =
+            "opacity 0.6s ease, transform 0.6s cubic-bezier(0.4,0,0.2,1)"),
+            (e.style.opacity = "1"),
+            (e.style.transform = "translateY(0)"));
+        }, 120 * t);
+      });
+    }, 520);
+  })(),
+  (function () {
+    const e = document.querySelector(".hero-visual1");
+    if (!e) return;
+    ((e.style.opacity = "0"),
+      (e.style.transform = "translateY(18px) scale(0.97)"));
+    setTimeout(() => {
+      ((e.style.transition =
+        "opacity 0.9s ease, transform 0.9s cubic-bezier(0.4,0,0.2,1)"),
+        (e.style.opacity = "1"),
+        (e.style.transform = "translateY(0) scale(1)"));
+    }, 480);
+  })(),
+  document.querySelectorAll(".btn-primary, .btn-secondary").forEach((e) => {
+    e.addEventListener("mousedown", () => {
+      e.style.transform = "translateY(0)";
+    });
+  }),
+  (function () {
+    const e = document.querySelector(".hero-actions");
+    if (!e) return;
+    ((e.style.opacity = "0"), (e.style.transform = "translateY(12px)"));
+    setTimeout(() => {
+      ((e.style.transition =
+        "opacity 0.6s ease, transform 0.6s cubic-bezier(0.4,0,0.2,1)"),
+        (e.style.opacity = "1"),
+        (e.style.transform = "translateY(0)"));
+    }, 760);
+  })(),
+  document.querySelectorAll(".btn-primary, .btn-secondary").forEach((e) => {
+    (e.addEventListener("pointerdown", () => {
+      e.style.opacity = "0.9";
+    }),
+      e.addEventListener("pointerup", () => {
+        e.style.opacity = "1";
+      }),
+      e.addEventListener("pointerleave", () => {
+        e.style.opacity = "1";
+      }));
+  }),
+  (function () {
+    const e = document.querySelectorAll(".association-logos img");
+    if (!e.length) return;
+    "ontouchstart" in window ||
+      navigator.maxTouchPoints > 0 ||
+      e.forEach((e) => {
+        (e.addEventListener("mousemove", (t) => {
+          const o = e.getBoundingClientRect(),
+            n = t.clientX - o.left,
+            r = t.clientY - o.top,
+            s = o.width / 2,
+            a = o.height / 2,
+            i = ((r - a) / a) * 4,
+            c = ((n - s) / s) * -4;
+          e.style.transform = `translateY(-6px) scale(1.02) rotateX(${i}deg) rotateY(${c}deg)`;
+        }),
+          e.addEventListener("mouseleave", () => {
+            e.style.transform = "translateY(0) scale(1)";
+          }));
+      });
+  })(),
+  document.addEventListener("DOMContentLoaded", () => {
+    const e = document.querySelector(".schedule-grid");
+    if (!e) return;
+    const t = e.querySelectorAll(".schedule-card");
+    requestAnimationFrame(() => {
+      e.scrollTo({ left: 120, behavior: "smooth" });
+    });
+    const o = new IntersectionObserver(
+      (e) => {
+        e.forEach((e) => {
+          e.isIntersecting
+            ? (e.target.style.boxShadow = "0 26px 60px rgba(15,23,42,0.22)")
+            : (e.target.style.boxShadow = "0 12px 30px rgba(15,23,42,0.12)");
+        });
+      },
+      { root: e, threshold: 0.6 },
+    );
+    t.forEach((e) => o.observe(e));
+  }),
+  document.addEventListener("DOMContentLoaded", () => {
+    const e = document.querySelector(".guidelines-grid");
+    if (!e) return;
+    const t = e.querySelectorAll(".guideline-card");
+    window.innerWidth < 900 &&
+      requestAnimationFrame(() => {
+        e.scrollTo({ left: 120, behavior: "smooth" });
+      });
+    const o = new IntersectionObserver(
+      (e) => {
+        e.forEach((e) => {
+          e.isIntersecting
+            ? (e.target.style.boxShadow = "0 26px 60px rgba(15,23,42,0.2)")
+            : (e.target.style.boxShadow = "0 10px 28px rgba(15,23,42,0.12)");
+        });
+      },
+      { root: e, threshold: 0.6 },
+    );
+    t.forEach((e) => o.observe(e));
+  }),
+  document.addEventListener("DOMContentLoaded", () => {
+    const e = document.querySelector(".registration-box");
+    if (!e) return;
+    const t = new IntersectionObserver(
+      ([o]) => {
+        o.isIntersecting &&
+          ((e.style.transform = "translateY(-6px)"),
+          (e.style.boxShadow = "0 40px 90px rgba(15,23,42,0.16)"),
+          t.disconnect());
+      },
+      { threshold: 0.5 },
+    );
+    t.observe(e);
+  }),
+  document.addEventListener("DOMContentLoaded", () => {
+    const e = document.querySelector(".site-footer");
+    if (!e) return;
+    let t = 0;
+    !(function o() {
+      ((t += 0.002),
+        (e.style.backgroundPosition = `${50 + 2 * Math.sin(t)}% ${50 + 2 * Math.cos(t)}%`),
+        requestAnimationFrame(o));
+    })();
+  }),
+  document.addEventListener("DOMContentLoaded", () => {
+    const e = document.querySelector(".hero-section");
+    if (!e) return;
+    const t = e.querySelector(".hero-image img"),
+      o = e.querySelectorAll(
+        ".hero-org, .hero-title, h1, .hero-subtitle, p, .hero-meta, .hero-actions",
+      );
+    (t &&
+      ((t.style.opacity = "0"),
+      (t.style.transform = "scale(1.06) translateY(24px)")),
+      o.forEach((e) => {
+        ((e.style.opacity = "0"), (e.style.transform = "translateY(18px)"));
+      }),
+      requestAnimationFrame(() => {
+        (t &&
+          ((t.style.transition =
+            "opacity 1s ease, transform 1.3s cubic-bezier(.22,.61,.36,1)"),
+          (t.style.opacity = "1"),
+          (t.style.transform = "scale(1) translateY(0)")),
+          o.forEach((e, t) => {
+            ((e.style.transition = `opacity 0.6s ease ${0.15 + 0.08 * t}s, transform 0.6s ease ${0.15 + 0.08 * t}s`),
+              (e.style.opacity = "1"),
+              (e.style.transform = "translateY(0)"));
+          }));
+      }));
+  }),
+  document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll(".hero-line").forEach((e, t) => {
+      setTimeout(
+        () => {
+          e.classList.add("is-visible");
+        },
+        300 + 180 * t,
+      );
+    });
+    const e = document.querySelectorAll(".reveal"),
+      t = new IntersectionObserver(
+        (e) => {
+          e.forEach((e) => {
+            if (!e.isIntersecting) return;
+            const o = e.target,
+              n = o.querySelectorAll(
+                ".overview-card, .dept-card, .guideline-card, .schedule-card, .association-logos img",
+              );
+            (n.length &&
+              n.forEach((e, t) => {
+                (e.classList.add("reveal"),
+                  setTimeout(() => {
+                    e.classList.add("is-visible");
+                  }, 120 * t));
+              }),
+              o.classList.add("is-visible"),
+              t.unobserve(o));
+          });
+        },
+        { threshold: 0.22, rootMargin: "0px 0px -10% 0px" },
+      );
+    e.forEach((e) => t.observe(e));
+    const o = document.querySelector(".hero-visual1 img");
+    o &&
+      ((o.style.opacity = "0"),
+      (o.style.transform = "scale(1.08) translateY(30px)"),
+      requestAnimationFrame(() => {
+        ((o.style.transition =
+          "opacity 1s ease, transform 1.3s cubic-bezier(.22,.61,.36,1)"),
+          (o.style.opacity = "1"),
+          (o.style.transform = "scale(1) translateY(0)"));
+      }));
+  }),
+  document.addEventListener("DOMContentLoaded", () => {
+    const e = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window))
+      return void e.forEach((e) => e.classList.add("is-visible"));
+    const t = new IntersectionObserver(
+      (e) => {
+        e.forEach((e) => {
+          if (!e.isIntersecting) return;
+          const o = e.target;
+          o.classList.add("is-visible");
+          const n = o.querySelectorAll(
+            ".overview-card, .dept-card, .guideline-card, .schedule-card, .association-logos img",
+          );
+          (n.length > 0 &&
+            n.forEach((e, t) => {
+              (e.classList.add("reveal"),
+                setTimeout(() => {
+                  e.classList.add("is-visible");
+                }, 90 * t));
+            }),
+            t.unobserve(o));
+        });
+      },
+      { threshold: 0.18, rootMargin: "0px 0px -12% 0px" },
+    );
+    e.forEach((e) => t.observe(e));
+  }),
+  (() => {
+    const e = document.querySelector(".schedule-grid");
+    e &&
+      e.addEventListener(
+        "wheel",
+        (t) => {
+          if (window.innerWidth < 900) return;
+          const o = t.deltaY,
+            n = e.scrollWidth - e.clientWidth,
+            r = o > 0,
+            s = o < 0,
+            a = e.scrollLeft <= 0,
+            i = e.scrollLeft >= n - 1;
+          ((r && !i) || (s && !a)) && (t.preventDefault(), (e.scrollLeft += o));
+        },
+        { passive: !1 },
+      );
+  })(),
+  document.addEventListener("DOMContentLoaded", () => {
+    const e = document.querySelector(".hero-section");
+    e && (e.classList.remove("reveal"), e.classList.add("is-visible"));
+  }),
+  (() => {
+    const e = document.querySelector(".hero-section");
+    e &&
+      e.addEventListener(
+        "wheel",
+        (e) => {
+          e.stopPropagation();
+        },
+        { passive: !0 },
+      );
+  })(),
+  (function () {
+    let e = !1;
+    (window.addEventListener(
+      "wheel",
+      (t) => {
+        e ||
+          ((e = !0),
+          requestAnimationFrame(() => {
+            e = !1;
+          }));
+      },
+      { passive: !0 },
+    ),
+      document.addEventListener("DOMContentLoaded", () => {
+        const e = document.querySelector(".hero-section");
+        e && e.addEventListener("wheel", () => {}, { passive: !0 });
+      }),
+      (document.documentElement.style.scrollBehavior = "smooth"));
+  })(),
+  (function () {
+    const e = {
+      about: document.querySelector(".event-overview"),
+      schedule: document.querySelector(".schedule-grid")?.closest(".section"),
+      guidelines: document
+        .querySelector(".guidelines-grid")
+        ?.closest(".section"),
+      contact: document.querySelector(".site-footer"),
+    };
+    document.querySelectorAll("a[href^='#']").forEach((t) => {
+      t.addEventListener("click", (o) => {
+        const n = t.getAttribute("href").replace("#", "");
+        e[n] &&
+          (o.preventDefault(),
+          ((e) => {
+            if (!e) return;
+            const t = e.getBoundingClientRect().top + window.pageYOffset + -80;
+            window.scrollTo({ top: t, behavior: "smooth" });
+          })(e[n]));
+      });
+    });
+  })(),
+  document.querySelectorAll("a[href^='#']").forEach((e) => {
+    e.addEventListener("click", () => {
+      e.animate(
+        [
+          { transform: "scale(1)", opacity: 1 },
+          { transform: "scale(0.97)", opacity: 0.8 },
+          { transform: "scale(1)", opacity: 1 },
+        ],
+        { duration: 180, easing: "ease-out" },
+      );
+    });
+  }),
+  document.querySelectorAll("a[target='_blank']").forEach((e) => {
+    e.addEventListener("click", () => {
+      (document.body.classList.add("external-loading"),
+        setTimeout(() => {
+          document.body.classList.remove("external-loading");
+        }, 600));
+    });
+  }));
+const highlight = (e) => {
+  e.animate(
     [
       { backgroundColor: "transparent" },
       { backgroundColor: "rgba(26,115,232,0.06)" },
       { backgroundColor: "transparent" },
     ],
-    { duration: 900, easing: "ease-out" }
+    { duration: 900, easing: "ease-out" },
   );
 };
-
-document.querySelectorAll("a[href^='#']").forEach((link) => {
-  link.addEventListener("click", () => {
-    const key = link.getAttribute("href").replace("#", "");
-    const el = document.querySelector(
-      key === "contact"
-        ? ".site-footer"
-        : key === "about"
-        ? ".event-overview"
-        : key === "schedule"
-        ? ".schedule-grid"
-        : ".guidelines-grid"
-    )?.closest(".section");
-
-    if (el) setTimeout(() => highlight(el), 600);
+(document.querySelectorAll("a[href^='#']").forEach((e) => {
+  e.addEventListener("click", () => {
+    const t = e.getAttribute("href").replace("#", ""),
+      o = document
+        .querySelector(
+          "contact" === t
+            ? ".site-footer"
+            : "about" === t
+              ? ".event-overview"
+              : "schedule" === t
+                ? ".schedule-grid"
+                : ".guidelines-grid",
+        )
+        ?.closest(".section");
+    o && setTimeout(() => highlight(o), 600);
   });
-});
-// ==========================================================
-// MOBILE STICKY NAVBAR – SCROLL SAFETY
-// ==========================================================
-
-(function () {
-  const navbar = document.querySelector(".navbar");
-  if (!navbar) return;
-
-  // Ensure sticky navbar never blocks scroll events
-  navbar.addEventListener(
-    "touchmove",
-    () => {},
-    { passive: true }
-  );
-})();
-// ==========================================================
-// PPT Download – Subtle User Instruction (Toast)
-// ==========================================================
-
-(function () {
-  // Create toast once
-  const toast = document.createElement("div");
-  toast.textContent = "Downloading PPT template…";
-  toast.style.position = "fixed";
-  toast.style.bottom = "24px";
-  toast.style.left = "50%";
-  toast.style.transform = "translateX(-50%)";
-  toast.style.padding = "10px 16px";
-  toast.style.fontSize = "0.85rem";
-  toast.style.fontWeight = "500";
-  toast.style.color = "#0f172a";
-  toast.style.background = "rgba(255,255,255,0.9)";
-  toast.style.backdropFilter = "blur(8px)";
-  toast.style.borderRadius = "999px";
-  toast.style.boxShadow = "0 10px 30px rgba(0,0,0,0.15)";
-  toast.style.opacity = "0";
-  toast.style.pointerEvents = "none";
-  toast.style.transition = "opacity 0.3s ease";
-  toast.style.zIndex = "9999";
-
-  document.body.appendChild(toast);
-
-  // Attach only to PPT download button
-  document.querySelectorAll("a").forEach((link) => {
-    if (link.textContent.toLowerCase().includes("ppt")) {
-      link.addEventListener("click", () => {
-        toast.style.opacity = "1";
-
+}),
+  (function () {
+    const e = document.querySelector(".navbar");
+    e && e.addEventListener("touchmove", () => {}, { passive: !0 });
+  })(),
+  (function () {
+    const e = document.createElement("div");
+    ((e.textContent = "Downloading PPT template…"),
+      (e.style.position = "fixed"),
+      (e.style.bottom = "24px"),
+      (e.style.left = "50%"),
+      (e.style.transform = "translateX(-50%)"),
+      (e.style.padding = "10px 16px"),
+      (e.style.fontSize = "0.85rem"),
+      (e.style.fontWeight = "500"),
+      (e.style.color = "#0f172a"),
+      (e.style.background = "rgba(255,255,255,0.9)"),
+      (e.style.backdropFilter = "blur(8px)"),
+      (e.style.borderRadius = "999px"),
+      (e.style.boxShadow = "0 10px 30px rgba(0,0,0,0.15)"),
+      (e.style.opacity = "0"),
+      (e.style.pointerEvents = "none"),
+      (e.style.transition = "opacity 0.3s ease"),
+      (e.style.zIndex = "9999"),
+      document.body.appendChild(e),
+      document.querySelectorAll("a").forEach((t) => {
+        t.textContent.toLowerCase().includes("ppt") &&
+          t.addEventListener("click", () => {
+            ((e.style.opacity = "1"),
+              setTimeout(() => {
+                e.style.opacity = "0";
+              }, 2e3));
+          });
+      }));
+  })(),
+  (function () {
+    const e = document.querySelector(".registration-section");
+    e &&
+      document.querySelectorAll('a[href="#register"]').forEach((t) => {
+        t.addEventListener("click", (t) => {
+          t.preventDefault();
+          const o = e.getBoundingClientRect().top + window.pageYOffset + -80;
+          window.scrollTo({ top: o, behavior: "smooth" });
+        });
+      });
+  })(),
+  (() => {
+    const e = document.getElementById("scroll-hint");
+    if (!e) return;
+    let t = !1;
+    function o() {
+      t ||
+        ((t = !0),
+        e.classList.add("hide"),
         setTimeout(() => {
-          toast.style.opacity = "0";
-        }, 2000);
+          e && e.parentNode && e.parentNode.removeChild(e);
+        }, 400));
+    }
+    ([
+      "touchstart",
+      "touchmove",
+      "mousedown",
+      "wheel",
+      "keydown",
+      "pointerdown",
+    ].forEach((e) => {
+      window.addEventListener(e, o, { once: !0, capture: !0, passive: !0 });
+    }),
+      e.addEventListener("click", () => {
+        (window.scrollBy({
+          top: 0.25 * window.innerHeight,
+          behavior: "smooth",
+        }),
+          o());
+      }),
+      setTimeout(o, 8e3));
+  })(),
+  (function () {
+    const e = () => {
+      document.querySelectorAll("div, span").forEach((e) => {
+        e.innerText &&
+          e.innerText.toLowerCase().includes("downloading") &&
+          e.innerText.toLowerCase().includes("ppt") &&
+          ((e.style.position = "fixed"),
+          (e.style.left = "50%"),
+          (e.style.bottom = "16px"),
+          (e.style.transform = "translateX(-50%)"),
+          (e.style.maxWidth = "calc(100vw - 24px)"),
+          (e.style.width = "auto"),
+          (e.style.whiteSpace = "normal"),
+          (e.style.textAlign = "center"),
+          (e.style.zIndex = "99999"));
       });
+    };
+    e();
+    new MutationObserver(e).observe(document.body, {
+      childList: !0,
+      subtree: !0,
+    });
+  })(),
+  (function () {
+    const e = document.querySelector(".schedule-grid");
+    function t() {
+      e.querySelector(".schedule-line") || e.querySelector(":scope::before");
+      const t = e.scrollWidth;
+      e.style.setProperty("--schedule-line-width", t + "px");
     }
-  });
-})();
-// ==========================================================
-// FIX: Register Quick Link Scroll
-// ==========================================================
-
-(function () {
-  const registerSection = document.querySelector(".registration-section");
-
-  if (!registerSection) return;
-
-  document.querySelectorAll('a[href="#register"]').forEach((link) => {
-    link.addEventListener("click", (e) => {
-      e.preventDefault();
-
-      const yOffset = -80; // navbar height
-      const y =
-        registerSection.getBoundingClientRect().top +
-        window.pageYOffset +
-        yOffset;
-
-      window.scrollTo({
-        top: y,
-        behavior: "smooth",
-      });
-    });
-  });
-})();
-// Smart Scroll Hint – Mobile Only, One-Time, Non-Intrusive
-(() => {
-  const hint = document.getElementById("scroll-hint");
-  if (!hint) return;
-
-  let removed = false;
-
-  function destroyHint() {
-    if (removed) return;
-    removed = true;
-
-    hint.classList.add("hide");
-
-    setTimeout(() => {
-      if (hint && hint.parentNode) {
-        hint.parentNode.removeChild(hint);
-      }
-    }, 400);
-  }
-
-  // 🔴 ABSOLUTE KILL SWITCH
-  const killEvents = [
-    "touchstart",
-    "touchmove",
-    "mousedown",
-    "wheel",
-    "keydown",
-    "pointerdown"
-  ];
-
-  killEvents.forEach(event => {
-    window.addEventListener(event, destroyHint, {
-      once: true,
-      capture: true,
-      passive: true
-    });
-  });
-
-  // Click arrow → scroll + kill
-  hint.addEventListener("click", () => {
-    window.scrollBy({ top: window.innerHeight * 0.25, behavior: "smooth" });
-    destroyHint();
-  });
-
-  // ⛔ SAFETY: if user waits 8s, kill anyway
-  setTimeout(destroyHint, 8000);
-})();
-/* =========================================
-   FORCE PPT download toast to behave on mobile
-========================================= */
-
-(function () {
-  const normalizeToast = () => {
-    document.querySelectorAll("div, span").forEach(el => {
-      if (
-        el.innerText &&
-        el.innerText.toLowerCase().includes("downloading") &&
-        el.innerText.toLowerCase().includes("ppt")
-      ) {
-        el.style.position = "fixed";
-        el.style.left = "50%";
-        el.style.bottom = "16px";
-        el.style.transform = "translateX(-50%)";
-        el.style.maxWidth = "calc(100vw - 24px)";
-        el.style.width = "auto";
-        el.style.whiteSpace = "normal";
-        el.style.textAlign = "center";
-        el.style.zIndex = "99999";
-      }
-    });
-  };
-
-  // Run immediately
-  normalizeToast();
-
-  // Run again if DOM changes (mobile browsers / delayed JS)
-  const observer = new MutationObserver(normalizeToast);
-  observer.observe(document.body, { childList: true, subtree: true });
-})();
-(function fixScheduleTimelineMobile() {
-  const grid = document.querySelector(".schedule-grid");
-  if (!grid) return;
-
-  function applyFix() {
-    // try both possibilities safely
-    const line =
-      grid.querySelector(".schedule-line") ||
-      grid.querySelector(":scope::before"); // harmless if not exists
-
-    // If line is pseudo-element, we apply CSS variable instead
-    const scrollWidth = grid.scrollWidth;
-
-    grid.style.setProperty("--schedule-line-width", scrollWidth + "px");
-  }
-
-  // run after layout settles
-  window.addEventListener("load", applyFix);
-  window.addEventListener("resize", applyFix);
-})();
-/* ================================
-   Image load → fade in (premium)
-================================ */
-document.querySelectorAll(".img-premium").forEach(img => {
-  if (img.complete) {
-    img.classList.add("is-loaded");
-  } else {
-    img.addEventListener("load", () => {
-      img.classList.add("is-loaded");
-    });
-  }
-});
-/* =====================================================
-   BANNER MODAL — HASH BASED (100% BACK SAFE)
-===================================================== */
-(function () {
-  const banner = document.querySelector(".hero-visual2");
-  const bannerImg = banner?.querySelector("img");
-
-  if (!banner || !bannerImg) return;
-
-  const modal = document.createElement("div");
-  modal.className = "banner-modal";
-  modal.innerHTML = `<img src="${bannerImg.src}" alt="Event Banner" />`;
-  document.body.appendChild(modal);
-
-  function openModal() {
-    modal.classList.add("is-open");
-    document.body.style.overflow = "hidden";
-
-    if (location.hash !== "#banner") {
-      location.hash = "banner";
+    e &&
+      (window.addEventListener("load", t),
+      window.addEventListener("resize", t));
+  })(),
+  document.querySelectorAll(".img-premium").forEach((e) => {
+    e.complete
+      ? e.classList.add("is-loaded")
+      : e.addEventListener("load", () => {
+          e.classList.add("is-loaded");
+        });
+  }),
+  (function () {
+    const e = document.querySelector(".hero-visual2"),
+      t = e?.querySelector("img");
+    if (!e || !t) return;
+    const o = document.createElement("div");
+    function n() {
+      (o.classList.add("is-open"),
+        (document.body.style.overflow = "hidden"),
+        "#banner" !== location.hash && (location.hash = "banner"));
     }
-  }
-
-  function closeModal() {
-    modal.classList.remove("is-open");
-    document.body.style.overflow = "";
-  }
-
-  banner.addEventListener("click", openModal);
-
-  modal.addEventListener("click", () => {
-    history.back(); // let hash change handle closing
-  });
-
-  // 🔑 THE IMPORTANT PART
-  window.addEventListener("hashchange", () => {
-    if (location.hash !== "#banner") {
-      closeModal();
-    }
-  });
-
-  // Handle refresh with hash present
-  if (location.hash === "#banner") {
-    openModal();
-  }
-})();
-
-
-
-
-
-
+    ((o.className = "banner-modal"),
+      (o.innerHTML = `<img src="${t.src}" alt="Event Banner" />`),
+      document.body.appendChild(o),
+      e.addEventListener("click", n),
+      o.addEventListener("click", () => {
+        history.back();
+      }),
+      window.addEventListener("hashchange", () => {
+        "#banner" !== location.hash &&
+          (o.classList.remove("is-open"), (document.body.style.overflow = ""));
+      }),
+      "#banner" === location.hash && n());
+  })());
